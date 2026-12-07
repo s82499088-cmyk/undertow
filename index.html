@@ -4,7 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Undertow 2.0</title>
 <link rel="preconnect" href="https://pgnqjobutdlaxtjrrxio.supabase.co" crossorigin>
-<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<link rel="dns-prefetch" href="https://pgnqjobutdlaxtjrrxio.supabase.co">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#050914;--s:rgba(13,21,38,.85);--ss:#0d1526;--s3:#162340;--bd:rgba(59,130,246,.25);--bdb:rgba(59,130,246,.5);--gb:rgba(18,25,42,.55);--gbr:rgba(255,255,255,.16);--gi:inset 0 1px 0 rgba(255,255,255,.22);--ac:#3b82f6;--ac2:#06b6d4;--gr:linear-gradient(135deg,#2563eb,#0284c7);--tm:#7d94b8;--lk:#ec4899;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sp:cubic-bezier(.22,1,.36,1);--vh:100dvh;--feedH:calc(100dvh - 48px - 34px - 56px - 20px - var(--st) - var(--sb))}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -30,7 +31,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .chip-btn.active{background:rgba(255,255,255,.92);color:#0d1526;border-color:transparent}
 .chip-counter{min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--ac2);color:#000;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
 
-.feed{width:100%;height:var(--feedH);margin-top:calc(48px + 34px + var(--st));overflow-y:scroll;overflow-x:hidden;max-width:100vw;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain none;position:relative}
+.feed{width:100%;height:var(--feedH);margin-top:calc(48px + 34px + var(--st));overflow-y:scroll;overflow-x:hidden;max-width:100vw;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain none;position:relative;-webkit-overflow-scrolling:touch}
 .feed::-webkit-scrollbar{display:none}
 .video-card{position:relative;width:100%;height:var(--feedH);overflow:hidden;overflow-x:hidden;max-width:100vw;scroll-snap-align:start;scroll-snap-stop:always;background:radial-gradient(ellipse 80% 70% at 50% 40%,#0b1730 0%,#08122a 55%,#050914 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ambient-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 90% 60% at 50% 40%,rgba(37,99,235,.22) 0%,transparent 85%);pointer-events:none}
@@ -128,7 +129,7 @@ body.clear-mode .video-info,body.clear-mode .actions,body.clear-mode .yt-header,
 .create-btn{width:46px;height:46px;border-radius:50%;background:rgba(59,130,246,.45);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 16px rgba(59,130,246,.5);display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .25s var(--sp)}
 .create-btn svg{width:22px;height:22px;stroke:#fff;stroke-width:2.5;fill:none;transition:transform .25s var(--sp)}
 #navCreate:active .create-btn svg{transform:rotate(90deg)}
-#profileView,#channelView{padding:calc(16px + var(--st)) 16px calc(92px + var(--sb));overflow-y:auto;background:radial-gradient(circle at 50% 0,#0b1730,#050914 55%)}
+#profileView,#channelView{padding:calc(16px + var(--st)) 16px calc(92px + var(--sb));overflow-y:auto !important;overflow-x:hidden;-webkit-overflow-scrolling:touch;height:100dvh;background:radial-gradient(circle at 50% 0,#0b1730,#050914 55%)}
 .profile-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .profile-header-new{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
 .profile-info{flex:1;min-width:0;padding-top:4px}
@@ -168,7 +169,7 @@ body.clear-mode .video-info,body.clear-mode .actions,body.clear-mode .yt-header,
 .grid-views{position:absolute;bottom:4px;right:4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.85);z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .delete-btn{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(236,72,153,.92);border:none;color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;padding:0}
 .delete-btn svg{width:11px;height:11px;stroke:#fff;stroke-width:2.5;fill:none}
-#moderationView{padding:calc(96px + var(--st)) 14px calc(92px + var(--sb));overflow-y:auto;background:radial-gradient(circle at 50% 0,#0b1730,#050914 55%)}
+#moderationView{padding:calc(96px + var(--st)) 14px calc(92px + var(--sb));overflow-y:auto !important;-webkit-overflow-scrolling:touch;height:100dvh;background:radial-gradient(circle at 50% 0,#0b1730,#050914 55%)}
 .mod-title-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .mod-title{font-size:18px;font-weight:800}
 .mod-subtitle{font-size:12px;color:var(--tm);margin-top:2px}
@@ -835,6 +836,7 @@ function getViewerKey(){if(!isGuest)return currentUser.id;let id=localStorage.ge
 async function checkBanStatus(){if(isGuest)return;try{const r=await sb(`users?user_id=eq.${encodeURIComponent(currentUser.id)}&select=is_banned,ban_reason,muted_until,mute_reason`);if(r.ok){const rows=await r.json();if(rows.length>0){isBanned=!!rows[0].is_banned;banReason=rows[0].ban_reason||'';mutedUntil=rows[0].muted_until?new Date(rows[0].muted_until).getTime():0;muteReason=rows[0].mute_reason||'';isMuted=mutedUntil>Date.now();if(isMuted){if(muteTimerInterval)clearInterval(muteTimerInterval);muteTimerInterval=setInterval(()=>{if(mutedUntil<=Date.now()){isMuted=false;clearInterval(muteTimerInterval)}},5000)}}}}catch(e){}}
 async function syncUserProfile(){if(isGuest)return;try{await sb('users','POST',{user_id:currentUser.id,username:currentUser.username,first_name:currentUser.name,photo_url:currentUser.photo||null},{Prefer:'resolution=merge-duplicates'})}catch(e){}}
 async function loadUserRelations(){if(isGuest)return;try{const[lr,sr,br]=await Promise.all([sb(`video_likes?user_id=eq.${encodeURIComponent(currentUser.id)}&select=video_id`),sb(`user_subs?follower_id=eq.${encodeURIComponent(currentUser.id)}&select=author_id`),sb(`video_bookmarks?user_id=eq.${encodeURIComponent(currentUser.id)}&select=video_id`)]);const local=loadLikesCache();if(lr.ok){const rows=await lr.json();likedSet=new Set([...rows.map(x=>String(x.video_id)),...local])}else likedSet=local;saveLikesCache();if(sr.ok){const s=await sr.json();subsSet=new Set(s.map(x=>String(x.author_id)))}if(br.ok){const b=await br.json();bookmarksSet=new Set(b.map(x=>String(x.video_id)))}}catch(e){}}
+
 async function fetchVideos(){
   const r=await sb('rpc/get_recommended_feed','POST',{p_user_id:getViewerKey(),p_limit:20,p_seed:feedSeed});
   if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(`Feed [${r.status}]: ${t.slice(0,80)}`)}
@@ -844,7 +846,7 @@ async function fetchVideos(){
     try{const r2=await sb('videos?select=*&order=created_at.desc&limit=30');if(r2.ok){const rows2=await r2.json();allVideos=Array.isArray(rows2)?rows2.filter(x=>x&&x.video_url):[]}}catch(e){}
   }
   if(!deepLinkHandled){
-    const sp=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get('startapp')||new URLSearchParams(location.search).get('tgWebAppStartParam');
+    const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param || new URLSearchParams(location.search).get('startapp') || new URLSearchParams(location.search).get('tgWebAppStartParam') || new URLSearchParams(location.hash.slice(1)).get('tgWebAppStartParam');
     if(sp&&sp.startsWith('v_')){deepLinkHandled=true;const k=sp.slice(2);const i=allVideos.findIndex(v=>String(v.short_code)===k||String(v.id)===k);if(i>0){const[t]=allVideos.splice(i,1);allVideos.unshift(t)}else if(i===-1){try{const q=/^\d+$/.test(k)?`id=eq.${encodeURIComponent(k)}`:`short_code=eq.${encodeURIComponent(k)}`;const vr=await sb(`videos?${q}&select=*`);if(vr.ok){const rr=await vr.json();if(rr.length&&rr[0].video_url)allVideos.unshift(rr[0])}}catch(e){}}}
     else if(sp&&(sp.startsWith('u_')||sp.startsWith('p_')||sp.startsWith('c_')||sp.startsWith('user_'))){deepLinkHandled=true;pendingProfileId=sp.replace(/^(u_|p_|c_|user_)/,'')}
   }
@@ -863,7 +865,7 @@ async function loadCommentCounts(ids){const c=ids.filter(id=>id&&!String(id).sta
 function renderDescriptionHTML(text,opts){opts=opts||{};let html=escapeHtml(text);html=html.replace(/\b(\d{1,2}):(\d{2})\b/g,(m,mn,s)=>{const t=parseInt(mn,10)*60+parseInt(s,10);return`<span class="timecode" data-sec="${t}">${m}</span>`});if(opts.mentions)html=html.replace(/@([a-zA-Z0-9_]{3,32})/g,(m,u)=>`<span class="mention" data-username="${u}">${m}</span>`);html=html.replace(/#([\wа-яёА-ЯЁ]+)/gi,(m,h)=>`<span class="hashtag" data-hashtag="${h.toLowerCase()}">${m}</span>`);return html}
 async function handleMentionClick(u){try{const t='@'+u.toLowerCase();const inv=allVideos.find(v=>{const n=(v.author_name||'').toLowerCase();return n===t||n===u.toLowerCase()});if(inv){openUserProfile(String(inv.author_id||inv.user_id||''),inv.author_name);return}const r=await sb(`users?username=eq.${encodeURIComponent(u)}&select=user_id,username,first_name`);if(r.ok){const rows=await r.json();if(rows.length){const x=rows[0];const name=x.username?'@'+x.username:(x.first_name||`@user_${String(x.user_id).slice(-4)}`);openUserProfile(String(x.user_id),name);return}}}catch(e){}showToast('Автор не найден')}
 const computeTrendScore=v=>(Number(v.views)||0)+(Number(v.likes)||0)*10+(Number(v.comments_count)||0)*15;
-function getFeedList(){let l=allVideos.filter(v=>!brokenVideoIds.has(String(v.id)));l=l.filter(v=>v.status!=='blocked');if(currentFeedTab==='subs')l=l.filter(v=>subsSet.has(String(v.author_id||v.user_id||'')));if(hashtagFilter)l=l.filter(v=>{const d=(v.description||'').toLowerCase();return d.includes('#'+hashtagFilter)});if(currentFeedTab==='trends'){l=l.slice();l.sort((a,b)=>computeTrendScore(b)-computeTrendScore(a));l=l.slice(0,100)}return l}
+function getFeedList(){let l=allVideos.filter(v=>!brokenVideoIds.has(String(v.id)));l=l.filter(v=>v.status!=='blocked');l=l.filter(v=>v.status!=='pending'||isAdmin||(!isGuest&&String(v.author_id||v.user_id)===currentUser.id));if(currentFeedTab==='subs')l=l.filter(v=>subsSet.has(String(v.author_id||v.user_id||'')));if(hashtagFilter)l=l.filter(v=>{const d=(v.description||'').toLowerCase();return d.includes('#'+hashtagFilter)});if(currentFeedTab==='trends'){l=l.slice();l.sort((a,b)=>computeTrendScore(b)-computeTrendScore(a));l=l.slice(0,100)}return l}
 function renderHeatmapSVG(heatmap,vidId){
   if(!heatmap||!heatmap.length)return'';
   const points=Array.from({length:10},(_,i)=>Number(heatmap[i])||0);const max=Math.max(...points,1);
@@ -906,7 +908,7 @@ function renderFeed(){
     const card=document.createElement('div');
     card.className='video-card'+(isDuet?' duet-mode':'');
     card.dataset.id=vidId;card.dataset.index=String(idx);card.dataset.authorId=authorId;card._videoData=v;
-    const resolvedUrl=resolveVideoUrl(v.video_url);const resolvedDuet=resolveDuetUrl(v);const preloadAttr=idx===0?'auto':'metadata';
+    const resolvedUrl=resolveVideoUrl(v.video_url);const resolvedDuet=resolveDuetUrl(v);const preloadAttr=idx===0?'auto':'none';
     let videoBlock='';
     if(isDuet){videoBlock=`<video src="${resolvedUrl}" loop playsinline webkit-playsinline preload="${preloadAttr}" crossorigin="anonymous"></video><video src="${resolvedDuet}" loop playsinline webkit-playsinline preload="${preloadAttr}" muted crossorigin="anonymous"></video>`}
     else{videoBlock=`<video src="${resolvedUrl}" loop playsinline webkit-playsinline preload="${preloadAttr}" crossorigin="anonymous"></video>`}
@@ -1058,6 +1060,8 @@ function setupObserver(){
           const afterNext=nextCard.nextElementSibling;
           if(afterNext&&afterNext.classList.contains('video-card')){const av=afterNext.querySelector('video');if(av){if(!av.getAttribute('src')&&afterNext._videoData){const as=resolveVideoUrl(afterNext._videoData.video_url);if(as)av.src=as}av.preload='metadata';av.setAttribute('playsinline','')}}
         }
+        const prevCard=card.previousElementSibling;
+        if(prevCard&&prevCard.classList.contains('video-card')){const pv=prevCard.querySelector('video');if(pv){if(!pv.getAttribute('src')&&prevCard._videoData){const ps=resolveVideoUrl(prevCard._videoData.video_url);if(ps)pv.src=ps}pv.preload='metadata';pv.setAttribute('playsinline','')}}
         cleanFarVideos(card);
         if(vidId&&!viewedSessionSet.has(vidId)){const ex=viewTimers.get(vidId);if(ex)clearTimeout(ex);const t=setTimeout(()=>{viewTimers.delete(vidId);registerView(vidId)},2000);viewTimers.set(vidId,t)}
       }else{
@@ -1525,15 +1529,24 @@ async function publishVideo(){
     fd.append('caption',desc);
     fd.append('video_code',videoCode);
     fd.append('author_name',currentUser.name);
-    const ctl=new AbortController();
-    const to=setTimeout(()=>ctl.abort(),180000);
     let upData={};
-    try{
-      const upRes=await fetch(`${SUPABASE_URL}/functions/v1/telegram-bot?action=upload_video`,{method:'POST',body:fd,signal:ctl.signal});
-      clearTimeout(to);
-      if(!upRes.ok){const t=await upRes.text().catch(()=>'');throw new Error(`Upload [${upRes.status}]: ${t.slice(0,100)}`)}
-      upData=await upRes.json().catch(()=>({}));
-    }catch(err){clearTimeout(to);throw err}
+    let lastErr=null;
+    for(let attempt=0;attempt<3;attempt++){
+      const ctl=new AbortController();
+      const to=setTimeout(()=>ctl.abort(),300000);
+      try{
+        const upRes=await fetch(`${SUPABASE_URL}/functions/v1/telegram-bot?action=upload_video`,{method:'POST',body:fd,signal:ctl.signal});
+        clearTimeout(to);
+        if(!upRes.ok){
+          const t=await upRes.text().catch(()=>'');
+          if(upRes.status>=500&&attempt<2){setProg(`Повторная попытка ${attempt+1}/3...`,25+attempt*10);await new Promise(r=>setTimeout(r,2000));continue}
+          throw new Error(`Upload [${upRes.status}]: ${t.slice(0,100)}`);
+        }
+        upData=await upRes.json().catch(()=>({}));
+        lastErr=null;break;
+      }catch(err){clearTimeout(to);lastErr=err;if(attempt<2){setProg(`Повторная попытка ${attempt+1}/3...`,25+attempt*10);await new Promise(r=>setTimeout(r,2000))}}
+    }
+    if(lastErr)throw lastErr;
     setProg('Сохранение...',88);
     let videoUrlRaw = upData.video_url ? String(upData.video_url) : (upData.file_id ? 'tg://' + upData.file_id : '');
     const writeBody={
@@ -1559,16 +1572,14 @@ async function publishVideo(){
     if(insRes.ok)savedRow=(await insRes.json())[0];
     else{const t=await insRes.text();showToast(`БД videos [${insRes.status}]: ${t.slice(0,80)}`)}
     setProg('Готово',100);
-    if(modStatus==='approved'&&savedRow){
-      const i=allVideos.findIndex(x=>x.id===tempId);if(i!==-1)allVideos[i]=savedRow;
-      try{URL.revokeObjectURL(localBlobUrl)}catch(e){}
-      renderFeed();showPublishedBanner(savedRow.id);showToast('Проверено ИИ и опубликовано');
-    }else{
-      allVideos=allVideos.filter(x=>x.id!==tempId);
-      try{URL.revokeObjectURL(localBlobUrl)}catch(e){}
-      if(isAdmin&&savedRow)allVideos.unshift(savedRow);
-      renderFeed();showToast('Отправлено на проверку модератору');
-    }
+    const finalRow = savedRow || { ...writeBody, id: tempId };
+    const idx = allVideos.findIndex(x => x.id === tempId);
+    if (idx !== -1) allVideos[idx] = finalRow;
+    else allVideos.unshift(finalRow);
+    try { URL.revokeObjectURL(localBlobUrl); } catch (e) {}
+    renderFeed();
+    if (savedRow) showPublishedBanner(savedRow.id);
+    showToast(modStatus === 'approved' ? 'Проверено ИИ и опубликовано' : 'Отправлено на проверку модератору');
     replyContext=null;selectedSound=null;duetContext=null;
   }catch(err){
     showToast(err?.message?err.message:'Ошибка публикации');
@@ -1759,11 +1770,22 @@ async function sendComment(vidId){
 
 function openShare(v){activeShareVideo=v;openSheet('shareSheet')}
 function getDirectVideoLink(){return activeShareVideo?`${BOT_APP_URL}?startapp=v_${activeShareVideo.code}`:BOT_APP_URL}
-document.getElementById('btnShareStory').addEventListener('click',()=>{
-  closeSheet('shareSheet');const l=getDirectVideoLink();
-  if(tg?.shareToStory){try{tg.shareToStory(activeShareVideo.url,{text:activeShareVideo.desc||'Смотри в Undertow',widget_link:{url:l,name:'Смотреть'}});return}catch(e){}}
-  try{navigator.clipboard.writeText(l)}catch(_){}
-  showToast('Скопировано');
+document.getElementById('btnShareStory').addEventListener('click', () => {
+  closeSheet('shareSheet');
+  const l = getDirectVideoLink();
+  const webApp = window.Telegram?.WebApp;
+  const mediaUrl = resolveVideoUrl(activeShareVideo?.url || '');
+  if (webApp?.shareToStory && mediaUrl.startsWith('https://')) {
+    try {
+      webApp.shareToStory(mediaUrl, {
+        text: activeShareVideo?.desc || 'Смотри в Undertow',
+        widget_link: { url: l, name: 'Смотреть' }
+      });
+      return;
+    } catch (e) {}
+  }
+  const url = `https://t.me/share/url?url=${encodeURIComponent(l)}&text=${encodeURIComponent(activeShareVideo?.desc || 'Зацени в Undertow')}`;
+  if (webApp?.openTelegramLink) webApp.openTelegramLink(url); else window.open(url, '_blank');
 });
 document.getElementById('btnShareChat').addEventListener('click',()=>{
   closeSheet('shareSheet');const l=getDirectVideoLink();
@@ -2027,23 +2049,23 @@ async function retryResolveUser(){
 (async function init(){
   renderSkeleton();
   try{
-    await withTimeout(Promise.all([
-      checkBanStatus().catch(()=>{}),
-      syncUserProfile().catch(()=>{}),
-      loadUserRelations().catch(()=>{}),
-      fetchVideos().catch(e=>{console.error(e);showToast(e.message||'Ошибка загрузки ленты')}),
-      loadMissingLikedVideos().catch(()=>{})
-    ]),4000,'Startup timeout');
-  }catch(e){console.error('[Undertow] startup error:',e)}
-  finally{
-    renderFeed();startPolling();ensureAdminUI();
+    await withTimeout(fetchVideos(),3500,'Feed timeout');
+  }catch(e){console.error('[Undertow] feed error:',e);showToast(e.message||'Ошибка загрузки ленты')}
+  renderFeed();startPolling();ensureAdminUI();
+  setTimeout(()=>resumeActiveVideo(),400);
+  setTimeout(()=>initConsent(),120);
+  if(pendingProfileId){const pid=pendingProfileId;pendingProfileId=null;try{await openUserProfile(pid,null)}catch(e){}}
+  if(!allVideos.length)showToast('Лента пуста: проверьте подключение или загрузите видео');
+  hideSplash();
+  Promise.all([
+    checkBanStatus().catch(()=>{}),
+    syncUserProfile().catch(()=>{}),
+    loadUserRelations().catch(()=>{}),
+    loadMissingLikedVideos().catch(()=>{})
+  ]).then(()=>{
     if(isAdmin){loadModerationQueue().then(()=>updateModBadge()).catch(()=>{})}
-    setTimeout(()=>resumeActiveVideo(),400);
-    setTimeout(()=>initConsent(),120);
-    if(pendingProfileId){const pid=pendingProfileId;pendingProfileId=null;try{await openUserProfile(pid,null)}catch(e){}}
-    if(!allVideos.length)showToast('Лента пуста: проверьте подключение или загрузите видео');
-    hideSplash();
-  }
+    if(document.getElementById('profileView').classList.contains('active'))renderProfile();
+  }).catch(()=>{});
   setTimeout(()=>retryResolveUser(),250);
   setTimeout(()=>retryResolveUser(),700);
 })();
