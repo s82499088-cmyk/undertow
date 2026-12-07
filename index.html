@@ -18,7 +18,6 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .spinner{width:28px;height:28px;border:3px solid rgba(59,130,246,.15);border-top-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes heartPop{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}@keyframes burst{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.55);opacity:0}}@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}@keyframes shimmer{to{background-position:-200% 0}}@keyframes vinylSpin{to{transform:rotate(360deg)}}@keyframes heatGrow{to{transform:scaleY(1)}}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 
-/* ===== YOUTUBE-STYLE HEADER + CHIPS BAR ===== */
 .yt-header{position:fixed;top:0;left:0;right:0;z-index:26;height:calc(48px + var(--st));padding-top:var(--st);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:12px;padding-right:12px;background:rgba(5,9,20,.92);backdrop-filter:blur(28px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.06)}
 .yt-logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,#93c5fd,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px;cursor:pointer;flex-shrink:0}
 .yt-header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -46,7 +45,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .heart-burst{position:absolute;pointer-events:none;z-index:15;animation:burst .78s ease-out forwards}
 .heart-burst svg{width:84px;height:84px;fill:#ec4899;filter:drop-shadow(0 0 20px rgba(236,72,153,.6))}
 .like-spark{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--lk);box-shadow:0 0 10px var(--lk);pointer-events:none;z-index:200;animation:sparkFly .7s ease-out forwards}
-.scrub-timer{position:absolute;bottom:calc(115px + var(--sb));left:50%;transform:translateX(-50%) translateY(8px);background:var(--gb);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:16px;padding:10px 22px;font-size:22px;font-weight:800;color:#fff;z-index:20;opacity:0;pointer-events:none;transition:.15s;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrub-timer{position:absolute;bottom:32px !important;left:50%;transform:translateX(-50%) translateY(8px);background:var(--gb);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:16px;padding:10px 22px;font-size:22px;font-weight:800;color:#fff;z-index:20;opacity:0;pointer-events:none;transition:.15s;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scrub-timer.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .trend-rank{position:absolute;top:calc(60px + var(--st));left:14px;z-index:11;background:rgba(18,25,42,.7);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:14px;padding:6px 12px;font-size:13px;font-weight:800;color:#fff}
 .trend-rank.r1{border-color:rgba(255,200,0,.65);color:#ffd700;background:rgba(255,200,0,.16)}
@@ -55,7 +54,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .trend-rank.rn{border-color:rgba(59,130,246,.4);color:#93c5fd;background:rgba(59,130,246,.12)}
 .duet-badge{position:absolute;top:calc(60px + var(--st));left:50%;transform:translateX(-50%);z-index:12;background:rgba(18,25,42,.7);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;color:#93c5fd;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .duet-badge svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
-.video-info{position:absolute;bottom:calc(96px + var(--sb));left:14px;right:76px;z-index:10;pointer-events:none}
+.video-info{position:absolute;bottom:18px !important;left:14px;right:76px;z-index:10;pointer-events:none}
 .video-info button,.video-info [data-act],.video-info a{pointer-events:auto}
 .author-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
 .author-name{font-weight:700;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.85);cursor:pointer;pointer-events:auto;padding:2px 0}
@@ -75,7 +74,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .status-badge svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none}
 .badge-pending{background:rgba(255,200,0,.2);color:#ffd700;border:1px solid rgba(255,200,0,.4)}
 .badge-blocked{background:rgba(236,72,153,.22);color:#f9a8d4;border:1px solid rgba(236,72,153,.45)}
-.poll-sticker{position:absolute;left:14px;right:76px;bottom:calc(200px + var(--sb));z-index:9;background:rgba(18,25,42,.75);backdrop-filter:blur(28px);border:1px solid rgba(59,130,246,.5);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.poll-sticker{position:absolute;left:14px;right:76px;bottom:115px !important;z-index:9;background:rgba(18,25,42,.75);backdrop-filter:blur(28px);border:1px solid rgba(59,130,246,.5);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .poll-question{font-size:14px;font-weight:700;color:#fff;line-height:1.3;word-break:break-word}
 .poll-option{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;padding:10px 14px;border-radius:10px;text-align:left;font-size:13px;font-weight:600;overflow:hidden}
 .poll-option.selected{border-color:var(--ac);background:rgba(59,130,246,.15)}
@@ -83,7 +82,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .poll-option-content{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .poll-option-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .poll-option-pct{font-weight:800;color:#93c5fd;font-size:12px}
-.actions{position:absolute;bottom:calc(105px + var(--sb));right:4px;z-index:10;display:flex;flex-direction:column;gap:18px;align-items:center;width:70px}
+.actions{position:absolute;bottom:22px !important;right:4px;z-index:10;display:flex;flex-direction:column;gap:18px;align-items:center;width:70px}
 .author-col{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:2px}
 .author-avatar-btn{background:none;border:none;padding:0;pointer-events:auto}
 .avatar-ring-sm{width:48px;height:48px;border-radius:50%;padding:2px;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.5);transition:.25s var(--sp);overflow:hidden}
@@ -105,11 +104,11 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .vinyl-btn{position:relative;width:38px;height:38px;border-radius:50%;background:rgba(18,25,42,.7);backdrop-filter:blur(20px);border:1px solid rgba(59,130,246,.5);display:flex;align-items:center;justify-content:center;color:#93c5fd;box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:auto}
 .vinyl-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
 .vinyl-btn.spinning::after{content:'';position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(59,130,246,.4);animation:vinylSpin 3s linear infinite}
-.heatmap-wrap{position:absolute;bottom:calc(81px + var(--sb));left:0;right:0;height:16px;z-index:14;pointer-events:none;opacity:.85;transform-origin:bottom center;transition:transform .25s var(--sp),opacity .25s var(--sp)}
+.heatmap-wrap{position:absolute;bottom:3px !important;left:0;right:0;height:16px;z-index:14;pointer-events:none;opacity:.85;transform-origin:bottom center;transition:transform .25s var(--sp),opacity .25s var(--sp)}
 .heatmap-wrap.scrubbing{transform:scaleY(1.45);opacity:.95}
 .heatmap-wrap svg{width:100%;height:100%;display:block}
 .heatmap-bar{transform-origin:bottom;transform:scaleY(0);animation:heatGrow .55s var(--sp) forwards}
-.progress-wrap{position:absolute;bottom:calc(82px + var(--sb));left:0;right:0;height:18px;display:flex;align-items:flex-end;z-index:15;cursor:pointer;padding:0 2px}
+.progress-wrap{position:absolute;bottom:0px !important;left:0;right:0;height:18px;display:flex;align-items:flex-end;z-index:15;cursor:pointer;padding:0 2px}
 .progress-bar{width:100%;height:3px;background:rgba(255,255,255,.2);position:relative;border-radius:2px;overflow:hidden}
 .progress-buffer{position:absolute;left:0;top:0;height:100%;width:0;background:rgba(255,255,255,.28)}
 .progress-fill{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2))}
@@ -335,7 +334,6 @@ input[type="text"],textarea{width:100%;background:var(--s3);border:1px solid var
 .comment-replies-toggle.open svg{transform:rotate(180deg)}
 .comment-replies.hidden{display:none}
 
-/* ===== BANNERS / TOASTS HARD HIDE-SHOW ===== */
 #publishedBanner:not(.show),#uploadBanner:not(.show){display:none !important}
 #muteToast:not(.show),#speedBadge:not(.show){opacity:0 !important;pointer-events:none !important}
 #publishedBanner{position:fixed;top:calc(56px + var(--st));left:16px;right:16px;z-index:95;background:rgba(13,21,38,.92);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:16px;padding:10px 14px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
@@ -356,6 +354,12 @@ input[type="text"],textarea{width:100%;background:var(--s3);border:1px solid var
 .upload-row{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ac)}
 .upload-track{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
 .upload-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .2s}
+
+/* wide-screen desktop centering */
+@media(min-width:768px){
+  .video-card video{object-fit:contain}
+  .video-card.duet-mode video{object-fit:cover}
+}
 </style>
 </head>
 <body>
@@ -728,7 +732,6 @@ const haptic=(type='light')=>{try{tg?.HapticFeedback?.impactOccurred(type)}catch
 const openSheet=id=>document.getElementById(id)?.classList.add('open');
 const closeSheet=id=>{document.getElementById(id)?.classList.remove('open');if(id==='commentsSheet')commentReplyContext=null};
 
-/* ============ GLOBAL SHEET CLOSE ============ */
 document.addEventListener('click',e=>{
   const cb=e.target.closest('[data-close-btn]');
   if(cb){const id=cb.getAttribute('data-close-btn');if(id){closeSheet(id);haptic('light')}}
@@ -736,7 +739,6 @@ document.addEventListener('click',e=>{
   if(back&&e.target===back){closeSheet(back.getAttribute('data-close'));haptic('light')}
 });
 
-/* ============ SB HELPER ============ */
 async function sb(path, method='GET', body=null, extra=null){
   const url = path.startsWith('http') ? path : `${SUPABASE_URL}/rest/v1/${path}`;
   const opts = { method, headers: { ...headers, ...(extra||{}) } };
@@ -744,7 +746,6 @@ async function sb(path, method='GET', body=null, extra=null){
   return fetch(url, opts);
 }
 
-/* ============ UTILS ============ */
 function withTimeout(p,ms,l){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error(l||'Timeout')),ms))])}
 function hideSplash(){try{document.getElementById('splash')?.classList.add('hidden')}catch(e){}}
 function generateVideoCode(){const c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';let s='';for(let i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
@@ -754,7 +755,6 @@ const resolveSoundUrl=v=>v?.sound_url?resolveVideoUrl(v.sound_url):'';
 async function checkOrWipe(id){try{const r=await fetch(`${SUPABASE_URL}/functions/v1/telegram-bot?action=check_or_wipe`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:String(id)})});if(r.ok){const d=await r.json().catch(()=>({}));return!!d.deleted}}catch(e){}return false}
 async function fetchUserPhoto(id){if(authorPhotoCache.has(String(id)))return authorPhotoCache.get(String(id));if(isGuest&&String(id)===currentUser.id)return currentUser.photo||'';try{const r=await sb(`users?user_id=eq.${encodeURIComponent(id)}&select=photo_url`);if(r.ok){const rows=await r.json();const p=rows.length?(rows[0].photo_url||''):'';authorPhotoCache.set(String(id),p);return p}}catch(e){}return''}
 
-/* ============ ADMIN UI ============ */
 function ensureAdminUI(){
   if(isGuest||!ADMIN_IDS.includes(String(currentUser.id)))return;
   const chipsBar=document.getElementById('chipsBar');
@@ -781,20 +781,17 @@ async function handleSpamMute(){
   try{const until=new Date(Date.now()+hours*3600*1000).toISOString();const r=await sb('rpc/apply_spam_mute','POST',{p_target_user_id:authorId,p_admin_id:currentUser.id,p_reason:reason,p_until:until});if(!r.ok)throw 0;showToast(`Спам-мут выдан: ${hours}ч`)}catch(e){showToast('Ошибка выдачи мута')}
 }
 
-/* ============ SPAM ============ */
 function guardSpamAction(){if(!isMuted)return false;openSpamSheet();return true}
 function openSpamSheet(){const r=document.getElementById('spamReasonText');if(r)r.textContent=muteReason||'Нарушение правил сообщества';updateSpamTimer();if(spamTimerInterval)clearInterval(spamTimerInterval);spamTimerInterval=setInterval(updateSpamTimer,1000);openSheet('spamSheet')}
 function updateSpamTimer(){const el=document.getElementById('spamTimerText');if(!el)return;const r=mutedUntil-Date.now();if(r<=0){isMuted=false;if(spamTimerInterval)clearInterval(spamTimerInterval);closeSheet('spamSheet');showToast('Ограничение снято');return}el.textContent=formatCountdown(r)}
 document.getElementById('btnSpamInfo').addEventListener('click',()=>{if(tg?.openTelegramLink)tg.openTelegramLink(SPAM_INFO_URL);else window.open(SPAM_INFO_URL,'_blank')});
 document.getElementById('btnSpamSupport').addEventListener('click',()=>{if(tg?.openTelegramLink)tg.openTelegramLink(SUPPORT_URL);else window.open(SUPPORT_URL,'_blank')});
 
-/* ============ NOTIFY / CHANNEL ============ */
 function sendBotNotification(recipientId,type,videoCode,textPreview){
   if(isGuest||!recipientId||String(recipientId)===String(currentUser.id))return;
   try{fetch(`${SUPABASE_URL}/functions/v1/telegram-bot?action=notify`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipient_id:String(recipientId),sender_id:currentUser.id,sender_name:currentUser.name,type,video_code:videoCode||'',text_preview:textPreview||''})}).catch(()=>{})}catch(e){}
 }
 
-/* ============ THUMBS ============ */
 const thumbQueue=[];let thumbActive=0;const THUMB_MAX=3;
 function queueThumb(t){if(thumbActive<THUMB_MAX)runThumb(t);else thumbQueue.push(t)}
 function runThumb(t){thumbActive++;const run=()=>Promise.resolve(t()).finally(()=>{thumbActive--;if(thumbQueue.length)runThumb(thumbQueue.shift())});if('requestIdleCallback'in window)requestIdleCallback(run,{timeout:500});else setTimeout(run,0)}
@@ -822,7 +819,6 @@ function hydrateThumbs(root){
   });
 }
 
-/* ============ AUDIO ============ */
 function ensureGlobalAudio(){if(!globalAudio){globalAudio=new Audio();globalAudio.loop=true;globalAudio.preload='auto'}return globalAudio}
 function stopGlobalAudio(){if(globalAudio){try{globalAudio.pause();globalAudio.currentTime=0}catch(_){}}globalAudioUrl=null}
 let muteToastTimer=null;
@@ -834,7 +830,6 @@ let speedBadgeTimer=null;
 function showSpeedBadge(on){const el=document.getElementById('speedBadge');if(on){el.textContent='Скорость 2x';el.classList.add('show')}else{clearTimeout(speedBadgeTimer);speedBadgeTimer=setTimeout(()=>el.classList.remove('show'),200)}}
 function getViewerKey(){if(!isGuest)return currentUser.id;let id=localStorage.getItem('ut_guest_id');if(!id){id='g_'+Math.random().toString(36).slice(2);localStorage.setItem('ut_guest_id',id)}return id}
 
-/* ============ DATA ============ */
 async function checkBanStatus(){if(isGuest)return;try{const r=await sb(`users?user_id=eq.${encodeURIComponent(currentUser.id)}&select=is_banned,ban_reason,muted_until,mute_reason`);if(r.ok){const rows=await r.json();if(rows.length>0){isBanned=!!rows[0].is_banned;banReason=rows[0].ban_reason||'';mutedUntil=rows[0].muted_until?new Date(rows[0].muted_until).getTime():0;muteReason=rows[0].mute_reason||'';isMuted=mutedUntil>Date.now();if(isMuted){if(muteTimerInterval)clearInterval(muteTimerInterval);muteTimerInterval=setInterval(()=>{if(mutedUntil<=Date.now()){isMuted=false;clearInterval(muteTimerInterval)}},5000)}}}}catch(e){}}
 async function syncUserProfile(){if(isGuest)return;try{await sb('users','POST',{user_id:currentUser.id,username:currentUser.username,first_name:currentUser.name,photo_url:currentUser.photo||null},{Prefer:'resolution=merge-duplicates'})}catch(e){}}
 async function loadUserRelations(){if(isGuest)return;try{const[lr,sr,br]=await Promise.all([sb(`video_likes?user_id=eq.${encodeURIComponent(currentUser.id)}&select=video_id`),sb(`user_subs?follower_id=eq.${encodeURIComponent(currentUser.id)}&select=author_id`),sb(`video_bookmarks?user_id=eq.${encodeURIComponent(currentUser.id)}&select=video_id`)]);const local=loadLikesCache();if(lr.ok){const rows=await lr.json();likedSet=new Set([...rows.map(x=>String(x.video_id)),...local])}else likedSet=local;saveLikesCache();if(sr.ok){const s=await sr.json();subsSet=new Set(s.map(x=>String(x.author_id)))}if(br.ok){const b=await br.json();bookmarksSet=new Set(b.map(x=>String(x.video_id)))}}catch(e){}}
@@ -843,6 +838,9 @@ async function fetchVideos(){
   if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(`Feed [${r.status}]: ${t.slice(0,80)}`)}
   const rows=await r.json();
   allVideos=Array.isArray(rows)?rows.filter(x=>x&&x.video_url&&(String(x.video_url).startsWith('http')||String(x.video_url).startsWith('tg://'))):[];
+  if(!allVideos.length){
+    try{const r2=await sb('videos?select=*&order=created_at.desc&limit=30');if(r2.ok){const rows2=await r2.json();allVideos=Array.isArray(rows2)?rows2.filter(x=>x&&x.video_url):[]}}catch(e){}
+  }
   if(!deepLinkHandled){
     const sp=tg?.initDataUnsafe?.start_param||new URLSearchParams(location.search).get('startapp')||new URLSearchParams(location.search).get('tgWebAppStartParam');
     if(sp&&sp.startsWith('v_')){deepLinkHandled=true;const k=sp.slice(2);const i=allVideos.findIndex(v=>String(v.short_code)===k||String(v.id)===k);if(i>0){const[t]=allVideos.splice(i,1);allVideos.unshift(t)}else if(i===-1){try{const q=/^\d+$/.test(k)?`id=eq.${encodeURIComponent(k)}`:`short_code=eq.${encodeURIComponent(k)}`;const vr=await sb(`videos?${q}&select=*`);if(vr.ok){const rr=await vr.json();if(rr.length&&rr[0].video_url)allVideos.unshift(rr[0])}}catch(e){}}}
@@ -906,7 +904,7 @@ function renderFeed(){
     const card=document.createElement('div');
     card.className='video-card'+(isDuet?' duet-mode':'');
     card.dataset.id=vidId;card.dataset.index=String(idx);card.dataset.authorId=authorId;card._videoData=v;
-    const resolvedUrl=resolveVideoUrl(v.video_url);const resolvedDuet=resolveDuetUrl(v);const preloadAttr=idx===0?'auto':'none';
+    const resolvedUrl=resolveVideoUrl(v.video_url);const resolvedDuet=resolveDuetUrl(v);const preloadAttr=idx===0?'auto':'metadata';
     let videoBlock='';
     if(isDuet){videoBlock=`<video src="${resolvedUrl}" loop playsinline webkit-playsinline preload="${preloadAttr}" crossorigin="anonymous"></video><video src="${resolvedDuet}" loop playsinline webkit-playsinline preload="${preloadAttr}" muted crossorigin="anonymous"></video>`}
     else{videoBlock=`<video src="${resolvedUrl}" loop playsinline webkit-playsinline preload="${preloadAttr}" crossorigin="anonymous"></video>`}
@@ -1039,7 +1037,7 @@ async function playCard(vid,card){
 function cleanFarVideos(activeCard){
   const cards=[...document.querySelectorAll('.video-card')];
   const ai=cards.indexOf(activeCard);if(ai<0)return;
-  cards.forEach((c,i)=>{if(Math.abs(i-ai)>=2){c.querySelectorAll('video').forEach(v=>{if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})}});
+  cards.forEach((c,i)=>{if(Math.abs(i-ai)>=3){c.querySelectorAll('video').forEach(v=>{if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load()}})}});
 }
 
 function setupObserver(){
@@ -1051,9 +1049,13 @@ function setupObserver(){
       if(entry.isIntersecting){
         if(!vid.getAttribute('src')&&card._videoData){const s=resolveVideoUrl(card._videoData.video_url);if(s)vid.src=s}
         vid.preload='auto';
+        vid.setAttribute('playsinline','');
         playCard(vid,card);
         const nextCard=card.nextElementSibling;
-        if(nextCard&&nextCard.classList.contains('video-card')){const nv=nextCard.querySelector('video');if(nv){if(!nv.getAttribute('src')&&nextCard._videoData){const ns=resolveVideoUrl(nextCard._videoData.video_url);if(ns)nv.src=ns}nv.preload='auto'}}
+        if(nextCard&&nextCard.classList.contains('video-card')){const nv=nextCard.querySelector('video');if(nv){if(!nv.getAttribute('src')&&nextCard._videoData){const ns=resolveVideoUrl(nextCard._videoData.video_url);if(ns)nv.src=ns}nv.preload='metadata';nv.setAttribute('playsinline','')}
+          const afterNext=nextCard.nextElementSibling;
+          if(afterNext&&afterNext.classList.contains('video-card')){const av=afterNext.querySelector('video');if(av){if(!av.getAttribute('src')&&afterNext._videoData){const as=resolveVideoUrl(afterNext._videoData.video_url);if(as)av.src=as}av.preload='metadata';av.setAttribute('playsinline','')}}
+        }
         cleanFarVideos(card);
         if(vidId&&!viewedSessionSet.has(vidId)){const ex=viewTimers.get(vidId);if(ex)clearTimeout(ex);const t=setTimeout(()=>{viewTimers.delete(vidId);registerView(vidId)},2000);viewTimers.set(vidId,t)}
       }else{
@@ -1143,7 +1145,6 @@ function handleFollow(authorId,btn,card){
   doSubscribe(authorId,!already);
 }
 
-/* ============ DELEGATED FEED CLICK ============ */
 document.getElementById('feed').addEventListener('click',async e=>{
   const card=e.target.closest('.video-card');if(!card)return;
   const vidId=card.dataset.id;const v=card._videoData;const authorId=card.dataset.authorId;const authorName=authorDisplayName(v);
@@ -1588,7 +1589,6 @@ document.getElementById('publishedWatchBtn').addEventListener('click',()=>{
   if(lastPublishedVideoId){openVideoById(String(lastPublishedVideoId));setTimeout(()=>{const v=document.querySelector('.video-card video');if(v)v.play().catch(()=>{})},400)}
 });
 
-/* ============ COMMENTS ============ */
 function renderCommentInputArea(){
   const ia=document.getElementById('commentInputArea');if(!ia)return;
   if(isGuest){ia.innerHTML=`<button class="btn-main" id="btnCommentLogin">Войти, чтобы написать</button>`;document.getElementById('btnCommentLogin').addEventListener('click',()=>{closeSheet('commentsSheet');openSheet('guestSheet')});return}
@@ -1755,7 +1755,6 @@ async function sendComment(vidId){
   }catch(e){showToast(`Коммент [NET]: ${e?.message||'сбой сети'}`);inp.value=text}
 }
 
-/* ============ SHARE / MORE ============ */
 function openShare(v){activeShareVideo=v;openSheet('shareSheet')}
 function getDirectVideoLink(){return activeShareVideo?`${BOT_APP_URL}?startapp=v_${activeShareVideo.code}`:BOT_APP_URL}
 document.getElementById('btnShareStory').addEventListener('click',()=>{
@@ -1844,7 +1843,6 @@ async function approveVideo(vidId){
   try{const r=await sb(`videos?id=eq.${encodeURIComponent(vidId)}`,'PATCH',{status:'approved',reports_count:0},{Prefer:'return=minimal'});if(!r.ok)throw new Error(`Approve [${r.status}]`);const it=allVideos.find(x=>String(x.id)===String(vidId));if(it){it.status='approved';it.reports_count=0}showToast('Видео одобрено')}catch(e){showToast(e.message||'Ошибка одобрения')}
 }
 
-/* ============ STATS ============ */
 function renderStatsChart(views,likes,comments){
   const max=Math.max(views,likes,comments,1);const w=300,h=120,pad=20,barW=60;
   const gap=(w-pad*2-barW*3)/2;
@@ -1890,7 +1888,6 @@ function openProfileStats(){
   openSheet('statsSheet');
 }
 
-/* ============ SOUND ============ */
 function openSoundSheet(v){
   if(!v)return;activeSoundVideo=v;
   const st=v.sound_title||('Оригинальный звук — '+authorDisplayName(v));
@@ -1922,7 +1919,6 @@ function openSoundSheet(v){
   openSheet('soundSheet');
 }
 
-/* ============ SEARCH ============ */
 const searchOverlay=document.getElementById('searchOverlay');
 const searchInput=document.getElementById('searchInput');
 const searchResults=document.getElementById('searchResults');
@@ -1970,7 +1966,6 @@ async function refreshFeed(){
 }
 document.getElementById('modRefreshBtn').addEventListener('click',async()=>{haptic('light');await loadModerationQueue();renderModerationView();updateModBadge()});
 
-/* ============ LEGAL ============ */
 const RULES_CONTENT={
   terms:`<h3>Пользовательское соглашение</h3><p>Настоящее Пользовательское соглашение регулирует отношения между администрацией сервиса Undertow и пользователем при использовании функций платформы.</p><p><b>1.</b> Используя Сервис, Пользователь подтверждает, что достиг 18 лет, ознакомился с настоящим Соглашением и принимает его условия в полном объёме.</p><p><b>2.</b> Сервис предоставляет доступ к просмотру и размещению видеороликов, а также к сопутствующим функциям.</p><p><b>3.</b> Пользователь обязуется не размещать противоправный контент, не нарушать авторские права третьих лиц, соблюдать законодательство РФ.</p><p><b>4.</b> Пользователь самостоятельно несёт ответственность за содержание размещаемых материалов.</p><p><b>5.</b> Администрация вправе изменять условия Соглашения в одностороннем порядке.</p>`,
   privacy:`<h3>Политика конфиденциальности и Согласие на обработку ПДн</h3><p>В соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных», Пользователь даёт согласие на обработку персональных данных: идентификатор Telegram, имя пользователя, имя, фото профиля, история просмотров, лайки, подписки, комментарии.</p><p><b>Цели:</b> персонализация рекомендаций, обеспечение работы функций Сервиса, отправка уведомлений, противодействие злоупотреблениям.</p><p><b>Срок:</b> до отзыва согласия Пользователем.</p><p><b>Отзыв:</b> путём удаления приложения и направления запроса в @undertow_vids_bot.</p>`,
@@ -2001,7 +1996,6 @@ function initConsent(){
   });
 }
 
-/* ============ WIRING ============ */
 document.getElementById('navFeed').addEventListener('click',()=>switchMainView('feed'));
 document.getElementById('navProfile').addEventListener('click',()=>switchMainView('profile'));
 document.getElementById('tabTrends').addEventListener('click',()=>switchFeedTab('trends'));
@@ -2045,6 +2039,7 @@ async function retryResolveUser(){
     setTimeout(()=>resumeActiveVideo(),400);
     setTimeout(()=>initConsent(),120);
     if(pendingProfileId){const pid=pendingProfileId;pendingProfileId=null;try{await openUserProfile(pid,null)}catch(e){}}
+    if(!allVideos.length)showToast('Лента пуста: проверьте подключение или загрузите видео');
     hideSplash();
   }
   setTimeout(()=>retryResolveUser(),250);
