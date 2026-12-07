@@ -9,7 +9,8 @@
 :root{--bg:#050914;--s:rgba(13,21,38,.85);--ss:#0d1526;--s3:#162340;--bd:rgba(59,130,246,.25);--bdb:rgba(59,130,246,.5);--gb:rgba(18,25,42,.55);--gbr:rgba(255,255,255,.16);--gi:inset 0 1px 0 rgba(255,255,255,.22);--ac:#3b82f6;--ac2:#06b6d4;--gr:linear-gradient(135deg,#2563eb,#0284c7);--tm:#7d94b8;--lk:#ec4899;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sp:cubic-bezier(.22,1,.36,1);--vh:100dvh}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body,html{width:100%;height:100%;background:var(--bg);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
-button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}svg{display:block}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+svg{display:block;max-width:100%}
 button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:active,.btn-main:active,.btn-secondary:active,.btn-danger:active,.menu-item:active,.ptab-icon:active{transform:scale(.93);transition:transform .1s var(--sp)}
 #splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,#0b1730,#050914 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .4s,visibility .4s}
 #splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
@@ -17,7 +18,7 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .spinner{width:28px;height:28px;border:3px solid rgba(59,130,246,.15);border-top-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes heartPop{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}@keyframes burst{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.55);opacity:0}}@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}@keyframes shimmer{to{background-position:-200% 0}}@keyframes vinylSpin{to{transform:rotate(360deg)}}@keyframes heatGrow{to{transform:scaleY(1)}}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 
-/* ===== YOUTUBE-STYLE HEADER + CHIPS BAR (update 3) ===== */
+/* ===== YOUTUBE-STYLE HEADER + CHIPS BAR ===== */
 .yt-header{position:fixed;top:0;left:0;right:0;z-index:26;height:calc(48px + var(--st));padding-top:var(--st);display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:12px;padding-right:12px;background:rgba(5,9,20,.92);backdrop-filter:blur(28px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.06)}
 .yt-logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,#93c5fd,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.5px;cursor:pointer;flex-shrink:0}
 .yt-header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -30,7 +31,6 @@ button:active,.tab-btn:active,.icon-pill:active,.action-btn:active,.nav-btn:acti
 .chip-btn.active{background:rgba(255,255,255,.92);color:#0d1526;border-color:transparent}
 .chip-counter{min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--ac2);color:#000;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
 
-/* feed / video card heights between chips bar and bottom nav */
 .feed{width:100%;height:calc(100dvh - 48px - 34px - 56px - var(--st) - var(--sb) - 18px);margin-top:calc(48px + 34px + var(--st));overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;position:relative}
 .feed::-webkit-scrollbar{display:none}
 .video-card{position:relative;width:100%;height:calc(100dvh - 48px - 34px - 56px - var(--st) - var(--sb) - 18px);scroll-snap-align:start;scroll-snap-stop:always;background:radial-gradient(ellipse 80% 70% at 50% 40%,#0b1730 0%,#08122a 55%,#050914 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
@@ -334,6 +334,25 @@ input[type="text"],textarea{width:100%;background:var(--s3);border:1px solid var
 .comment-replies-toggle svg{width:12px;height:12px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .2s}
 .comment-replies-toggle.open svg{transform:rotate(180deg)}
 .comment-replies.hidden{display:none}
+
+/* ===== FIX: banner / toast svg sizing + hide/show states ===== */
+#publishedBanner{position:fixed;top:calc(56px + var(--st));left:16px;right:16px;z-index:95;background:rgba(13,21,38,.92);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:16px;padding:10px 14px;display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+#publishedBanner.show{display:flex}
+#publishedBanner svg{width:20px;height:20px;stroke:#22c55e;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.published-content{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;flex:1;min-width:0}
+.published-watch-btn{background:var(--gr);border-radius:10px;padding:7px 14px;font-size:12px;font-weight:700;flex-shrink:0}
+#muteToast{position:fixed;left:50%;bottom:calc(96px + var(--sb));transform:translateX(-50%) translateY(14px);background:rgba(18,25,42,.7);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:22px;padding:8px 16px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:600;z-index:95;opacity:0;pointer-events:none;transition:.3s var(--sp)}
+#muteToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#muteToast svg{width:16px;height:16px;stroke:#fff;stroke-width:2;fill:none;flex-shrink:0}
+#speedBadge{position:fixed;top:calc(80px + var(--st));left:50%;transform:translateX(-50%) translateY(-14px);background:rgba(59,130,246,.35);backdrop-filter:blur(28px);border:1px solid rgba(59,130,246,.6);border-radius:22px;padding:8px 16px;display:flex;align-items:center;gap:8px;color:#93c5fd;font-size:13px;font-weight:600;z-index:95;opacity:0;pointer-events:none;transition:.3s var(--sp)}
+#speedBadge.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#speedBadge svg{width:16px;height:16px;stroke:#fff;stroke-width:2;fill:none}
+#toast{position:fixed;top:calc(58px + var(--st));left:50%;transform:translateX(-50%) translateY(-12px);background:rgba(13,21,38,.92);backdrop-filter:blur(28px);border:1px solid var(--gbr);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:10000;opacity:0;pointer-events:none;transition:.28s;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#uploadBanner{position:fixed;top:calc(56px + var(--st));left:16px;right:16px;z-index:90;background:rgba(13,21,38,.92);backdrop-filter:blur(28px);border:1px solid var(--gbr);border-radius:16px;padding:10px 14px;display:none;flex-direction:column;gap:6px}
+.upload-row{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ac)}
+.upload-track{width:100%;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.upload-fill{height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .2s}
 </style>
 </head>
 <body>
@@ -708,7 +727,7 @@ const haptic=(type='light')=>{try{tg?.HapticFeedback?.impactOccurred(type)}catch
 const openSheet=id=>document.getElementById(id)?.classList.add('open');
 const closeSheet=id=>{document.getElementById(id)?.classList.remove('open');if(id==='commentsSheet')commentReplyContext=null};
 
-/* ============ UPDATE 1: GLOBAL SHEET CLOSE ============ */
+/* ============ GLOBAL SHEET CLOSE ============ */
 document.addEventListener('click',e=>{
   const cb=e.target.closest('[data-close-btn]');
   if(cb){const id=cb.getAttribute('data-close-btn');if(id){closeSheet(id);haptic('light')}}
@@ -1166,7 +1185,6 @@ function renderModerationView(){
   hydrateThumbs(list);
 }
 async function modClearReports(vidId,card){haptic('medium');try{const r=await sb('rpc/admin_clear_reports','POST',{p_video_id:vidId,p_admin_id:currentUser.id});if(!r.ok)throw 0;await sb(`videos?id=eq.${encodeURIComponent(vidId)}`,'PATCH',{status:'approved',reports_count:0},{Prefer:'return=minimal'});modQueue=modQueue.filter(v=>String(v.id)!==String(vidId));card?.remove();const it=allVideos.find(x=>String(x.id)===String(vidId));if(it){it.status='approved';it.reports_count=0}updateModBadge();renderModerationView();showToast('Жалобы оправданы')}catch(e){showToast('Ошибка')}}
-/* ============ UPDATE 2: modDelete via telegram-bot ============ */
 async function modDelete(vidId,videoUrl,card,tgMessageId){haptic('heavy');try{
   try{await fetch(`${SUPABASE_URL}/functions/v1/telegram-bot?action=delete_video`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({video_id:vidId,tg_message_id:tgMessageId??null})})}catch(_){}
   await sb(`videos?id=eq.${encodeURIComponent(vidId)}`,'DELETE');
@@ -1175,19 +1193,42 @@ async function modDelete(vidId,videoUrl,card,tgMessageId){haptic('heavy');try{
 async function modBanUser(authorId,authorName,card){if(!authorId)return showToast('Автор не найден');const reason=prompt(`Причина бана для ${authorName||authorId}:`,'Нарушение правил');if(!reason)return;haptic('heavy');try{const r=await sb('rpc/admin_ban_user','POST',{p_target_user_id:authorId,p_admin_id:currentUser.id,p_reason:reason});if(!r.ok)throw 0;showToast(`Автор забанен: ${reason}`)}catch(e){showToast('Ошибка бана')}}
 
 async function switchFeedTab(tab){
-  if(tab==='reports'){if(isGuest||!ADMIN_IDS.includes(String(currentUser.id)))return;currentFeedTab='reports';pauseAllVideos();document.getElementById('topBar').style.display='flex';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('moderationView').classList.add('active');document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab==='reports'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('navFeed').classList.add('active');document.getElementById('modSubtitle').textContent='Загрузка...';document.getElementById('moderationList').innerHTML='';await loadModerationQueue();renderModerationView();updateModBadge();return}
+  if(tab==='reports'){if(isGuest||!ADMIN_IDS.includes(String(currentUser.id)))return;currentFeedTab='reports';pauseAllVideos();document.getElementById('topBar').style.display='flex';document.getElementById('chipsBar').style.display='flex';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('moderationView').classList.add('active');document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab==='reports'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('navFeed').classList.add('active');document.getElementById('modSubtitle').textContent='Загрузка...';document.getElementById('moderationList').innerHTML='';await loadModerationQueue();renderModerationView();updateModBadge();return}
   if(tab==='subs'&&isGuest)return openSheet('guestSheet');
-  currentFeedTab=tab;hashtagFilter=null;document.getElementById('topBar').style.display='flex';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('feedView').classList.add('active');document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('navFeed').classList.add('active');renderFeed();haptic('light');
+  currentFeedTab=tab;hashtagFilter=null;document.getElementById('topBar').style.display='flex';document.getElementById('chipsBar').style.display='flex';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('feedView').classList.add('active');document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('navFeed').classList.add('active');renderFeed();haptic('light');
 }
 
+/* ============ switchMainView with chipsBar show/hide ============ */
 function switchMainView(view){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   const topBar=document.getElementById('topBar');
-  if(view==='feed'){topBar.style.display='flex';document.getElementById('feedView').classList.add('active');document.getElementById('navFeed').classList.add('active');if(currentFeedTab==='reports'){currentFeedTab='foryou';document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab==='foryou'));renderFeed()}setTimeout(()=>resumeActiveVideo(),200)}
-  else if(view==='profile'){pauseAllVideos();topBar.style.display='none';document.getElementById('profileView').classList.add('active');document.getElementById('navProfile').classList.add('active');renderProfile()}
-  else if(view==='channel'){pauseAllVideos();topBar.style.display='none';document.getElementById('channelView').classList.add('active')}
-  else if(view==='moderation'){pauseAllVideos();topBar.style.display='flex';document.getElementById('moderationView').classList.add('active')}
+  const chipsBar=document.getElementById('chipsBar');
+  if(view==='feed'){
+    topBar.style.display='flex';
+    if(chipsBar)chipsBar.style.display='flex';
+    document.getElementById('feedView').classList.add('active');
+    document.getElementById('navFeed').classList.add('active');
+    if(currentFeedTab==='reports'){currentFeedTab='foryou';document.querySelectorAll('.chip-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab==='foryou'));renderFeed()}
+    setTimeout(()=>resumeActiveVideo(),200);
+  }
+  else if(view==='profile'){
+    pauseAllVideos();topBar.style.display='none';
+    if(chipsBar)chipsBar.style.display='none';
+    document.getElementById('profileView').classList.add('active');
+    document.getElementById('navProfile').classList.add('active');
+    renderProfile();
+  }
+  else if(view==='channel'){
+    pauseAllVideos();topBar.style.display='none';
+    if(chipsBar)chipsBar.style.display='none';
+    document.getElementById('channelView').classList.add('active');
+  }
+  else if(view==='moderation'){
+    pauseAllVideos();topBar.style.display='flex';
+    if(chipsBar)chipsBar.style.display='flex';
+    document.getElementById('moderationView').classList.add('active');
+  }
 }
 
 async function renderSubsList(){
@@ -1384,7 +1425,6 @@ function openVideoById(vidId){
   switchMainView('feed');renderFeed();haptic('light');
 }
 
-/* ============ UPDATE 2: doDeleteVideo via telegram-bot ============ */
 async function doDeleteVideo(){
   if(!pendingDelete)return;const v=pendingDelete;closeSheet('deleteSheet');haptic('heavy');
   allVideos=allVideos.filter(x=>String(x.id)!==String(v.id));renderProfile();
@@ -1433,7 +1473,6 @@ function extractVideoFrames(file){
   });
 }
 
-/* ============ UPDATE 2: publishVideo via telegram-bot edge function ============ */
 async function publishVideo(){
   if(isBanned)return showToast('Вы забанены');
   if(guardSpamAction())return;
@@ -1549,7 +1588,7 @@ document.getElementById('publishedWatchBtn').addEventListener('click',()=>{
   if(lastPublishedVideoId){openVideoById(String(lastPublishedVideoId));setTimeout(()=>{const v=document.querySelector('.video-card video');if(v)v.play().catch(()=>{})},400)}
 });
 
-/* ============ COMMENTS (update 4) ============ */
+/* ============ COMMENTS ============ */
 function renderCommentInputArea(){
   const ia=document.getElementById('commentInputArea');if(!ia)return;
   if(isGuest){ia.innerHTML=`<button class="btn-main" id="btnCommentLogin">Войти, чтобы написать</button>`;document.getElementById('btnCommentLogin').addEventListener('click',()=>{closeSheet('commentsSheet');openSheet('guestSheet')});return}
@@ -1600,7 +1639,6 @@ async function loadAndRenderComments(vidId){
     const vAuthorId=video?String(video.author_id||video.user_id||''):'';
     const canPin=isAdmin||(!isGuest&&String(currentUser.id)===vAuthorId);
     if(!rows.length){listEl.innerHTML='<div style="text-align:center;color:#aaa;padding:24px">Нет комментариев</div>';return}
-    /* sort: pinned always on top; then top (likes desc) or new (created_at desc) */
     const pinned=rows.filter(c=>c.is_pinned===true);
     const rest=rows.filter(c=>c.is_pinned!==true);
     if(currentCommentSort==='top')rest.sort((a,b)=>(Number(b.likes_count)||0)-(Number(a.likes_count)||0));
@@ -1896,8 +1934,8 @@ function buildHashtagChips(){
   searchHashtags.innerHTML=top.map(([t])=>`<button class="hashtag-chip" data-tag="${t.replace('#','')}">${escapeHtml(t)}</button>`).join('');
   searchHashtags.querySelectorAll('.hashtag-chip').forEach(ch=>ch.addEventListener('click',()=>{searchInput.value='#'+ch.dataset.tag;renderSearchResults(searchInput.value)}));
 }
-function openSearch(){searchOverlay.classList.add('open');document.getElementById('topBar').style.display='none';buildHashtagChips();setTimeout(()=>searchInput.focus(),60);renderSearchResults('');haptic('light')}
-function closeSearch(){searchOverlay.classList.remove('open');if(document.getElementById('feedView').classList.contains('active')||document.getElementById('moderationView').classList.contains('active'))document.getElementById('topBar').style.display='flex';else document.getElementById('topBar').style.display='none';searchInput.value=''}
+function openSearch(){searchOverlay.classList.add('open');document.getElementById('topBar').style.display='none';document.getElementById('chipsBar').style.display='none';buildHashtagChips();setTimeout(()=>searchInput.focus(),60);renderSearchResults('');haptic('light')}
+function closeSearch(){searchOverlay.classList.remove('open');if(document.getElementById('feedView').classList.contains('active')||document.getElementById('moderationView').classList.contains('active')){document.getElementById('topBar').style.display='flex';document.getElementById('chipsBar').style.display='flex'}else{document.getElementById('topBar').style.display='none';document.getElementById('chipsBar').style.display='none'}searchInput.value=''}
 document.querySelectorAll('.search-tab').forEach(t=>t.addEventListener('click',()=>{currentSearchTab=t.dataset.searchTab;document.querySelectorAll('.search-tab').forEach(x=>x.classList.toggle('active',x===t));renderSearchResults(searchInput.value);haptic('light')}));
 async function renderSearchResults(q){
   const query=q.trim().toLowerCase();
