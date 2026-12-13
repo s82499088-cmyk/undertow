@@ -1820,7 +1820,7 @@ function startRecording(){
   camCounterInterval=setInterval(()=>{
     const elapsed=(Date.now()-camRecordStart)/1000;
     counter.textContent=elapsed.toFixed(1)+'с';
-    if(elapsed>=camDuration){try{camMediaRecorder.stop()}catch(_){}};
+    if(elapsed>=camDuration){try{camMediaRecorder.stop()}catch(_){}}
   },100);
 }
 document.getElementById('galleryInput').addEventListener('change',async function(){
@@ -2580,9 +2580,9 @@ async function seedFeedIfNeeded(){
     const lastSeed=Number(localStorage.getItem('ut_last_seed')||0);
     const need=allVideos.length<6||(Date.now()-lastSeed>3600000);
     if(!need)return;
-    try{await fetch(SUPABASE_URL+'/functions/v1/telegram-bot?action=seed_feed',{method:'POST'})}catch(e){}
+    const res=await fetch(SUPABASE_URL+'/functions/v1/telegram-bot?action=seed_feed',{method:'POST'}).catch(()=>null);
     try{localStorage.setItem('ut_last_seed',String(Date.now()))}catch(e){}
-    try{await silentRefresh()}catch(e){}
+    if(res&&res.ok){await silentRefresh();renderFeed();}
   }catch(e){}
 }
 
